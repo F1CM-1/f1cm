@@ -65,12 +65,28 @@ function generateRegenName(existingNames = []) {
   return `Alexei Vance-${Math.floor(10 + Math.random() * 89)}`;
 }
 
+function getNormalizedAuthDomain() {
+  const raw = typeof AUTH_DOMAIN === 'string' && AUTH_DOMAIN.trim()
+    ? AUTH_DOMAIN.trim()
+    : 'f1career.app';
+  return raw.startsWith('@') ? raw.slice(1) : raw;
+}
+
 function userToEmail(username) {
-  const clean = String(username || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
-  return clean ? `${clean}${AUTH_DOMAIN}` : '';
+  const raw = String(username || '').trim().toLowerCase();
+  if (!raw) return '';
+  if (raw.includes('@')) return raw;
+  const clean = raw.replace(/[^a-z0-9._-]/g, '');
+  if (!clean) return '';
+  return `${clean}@${getNormalizedAuthDomain()}`;
 }
 
 function emailToUser(email) {
   if (!email) return '';
-  return email.endsWith(AUTH_DOMAIN) ? email.slice(0, -AUTH_DOMAIN.length) : email.split('@')[0];
+  const str = String(email).trim();
+  const suffix = `@${getNormalizedAuthDomain()}`;
+  if (str.toLowerCase().endsWith(suffix.toLowerCase())) {
+    return str.slice(0, -suffix.length);
+  }
+  return str.split('@')[0];
 }
