@@ -23,10 +23,12 @@ async function runEndOfSeason() {
     const { error: nextErr } = await sb.rpc('start_next_season');
     if (nextErr) throw nextErr;
 
-    await ensureAllSeatsFilled();
+    if (typeof ensureAllSeatsFilled === 'function') {
+      await ensureAllSeatsFilled();
+    }
 
     if (managerProfile && managerProfile.contractEndSeason) {
-      const nextNum = Number(currentSeason.season_number || 1) + 1;
+      const nextNum = Number(currentSeason.season_id || 1) + 1;
       if (nextNum > Number(managerProfile.contractEndSeason)) {
         showToast('Kontrak manajermu telah berakhir! Silakan perpanjang atau pilih tim baru.', false);
       }
@@ -45,13 +47,13 @@ async function runEndOfSeason() {
 }
 
 async function initApp(opts = {}) {
-  if (!sb) initSupabaseClient();
+  if (!sb && typeof initSupabaseClient === 'function') initSupabaseClient();
   if (!sb) return;
 
   showError('');
   try {
     const [seasonsRes, teamsRes, driversRes, transfersRes, newsRes, financeRes, offersRes] = await Promise.all([
-      sb.from('seasons').select('*').order('season_number', { ascending: true }),
+      sb.from('seasons').select('*').order('season_id', { ascending: true }),
       sb.from('teams').select('*').order('tier', { ascending: true }).order('team_name', { ascending: true }),
       sb.from('drivers').select('*').order('speed', { ascending: false }),
       sb.from('transfers').select('*').order('transfer_id', { ascending: false }).limit(100),
@@ -76,6 +78,7 @@ async function initApp(opts = {}) {
         .select('*, race_entries(*)')
         .eq('season_id', currentSeason.season_id)
         .order('round_number', { ascending: true });
+      if (racesRes.error) throw racesRes.error;
       allRaces = racesRes.data || [];
     } else {
       allRaces = [];
@@ -99,7 +102,10 @@ async function initApp(opts = {}) {
 
     renderAllViews();
   } catch (err) {
-    const msg = 'DB Error: ' + (err.message || err); showError(msg); const sbBar = document.getElementById('mm-status-bar'); if (sbBar) sbBar.textContent = msg;
+    const msg = 'DB Error: ' + (err.message || err);
+    showError(msg);
+    const sbBar = document.getElementById('mm-status-bar');
+    if (sbBar) sbBar.textContent = msg;
   }
 }
 

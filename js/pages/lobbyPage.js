@@ -5,7 +5,7 @@ function renderMainMenu() {
   if (av) av.textContent = (managerProfile?.avatar || uname.slice(0, 1).toUpperCase());
 
   const emEl = document.getElementById('mm-acc-email');
-  if (emEl) emEl.textContent = `@${uname}`;
+  if (emEl) emEl.textContent = currentUser?.email || `@${uname}`;
   const nmEl = document.getElementById('mm-acc-name');
   if (nmEl) nmEl.textContent = managerProfile?.name || uname;
 
