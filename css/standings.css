@@ -1,0 +1,46 @@
+/* ============ STANDINGS & ACCORDION SWITCHER ============ */
+.comp-switcher { display: flex; gap: 8px; margin-bottom: 10px; }
+
+.comp-pill {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  background: var(--panel2); color: var(--mut); border: 1px solid var(--line-strong);
+  border-radius: 11px; padding: 7px 11px; cursor: pointer; transition: all 0.2s ease;
+  min-width: 52px; height: 46px; overflow: hidden;
+}
+.comp-pill.active { flex: 1; background: var(--panel); color: var(--text); border-color: var(--accent); justify-content: flex-start; box-shadow: var(--shadow); }
+.comp-pill .comp-title { display: none; font: 800 16px/1.1 var(--fd); text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.comp-pill.active .comp-title { display: block; }
+
+.comp-emblem { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font: 800 14px/1 var(--fd); flex-shrink: 0; }
+.emblem-f1 { background: #e10600; color: #fff; }
+.emblem-f2 { background: #0284c7; color: #fff; }
+
+.st-list { display: flex; flex-direction: column; gap: 5px; }
+.st-row {
+  display: grid; grid-template-columns: 22px 3px 1fr auto; align-items: center; gap: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 10px 8px 7px; cursor: pointer; transition: transform 0.12s, background 0.15s, border-color 0.15s; min-width: 0;
+}
+.st-row:active { transform: scale(0.988); background: var(--panel2); }
+.st-row.me { background: color-mix(in srgb, var(--accent) 18%, var(--panel)); border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); }
+.st-row .pos { font: 800 16px/1 var(--fd); text-align: center; color: var(--mut); }
+.st-row.p1 .pos { color: #fbbf24; }
+.st-row.p2 .pos { color: #e2e8f0; }
+.st-row.p3 .pos { color: #d99a66; }
+.st-row .bar { width: 3px; height: 24px; border-radius: 3px; }
+.st-row.compact .bar { height: 19px; }
+.st-row .nm { min-width: 0; }
+.st-row .nm b { display: block; font: 700 14px/1.2 var(--fb); text-transform: uppercase; letter-spacing: 0.15px; color: var(--text); word-break: break-word; }
+.st-row .nm small { display: block; margin-top: 1px; font: 600 10.5px/1.2 var(--fb); text-transform: uppercase; letter-spacing: 0.25px; color: var(--mut); word-break: break-word; }
+.st-row .pt { font: 800 18.5px/1 var(--fd); text-align: right; color: var(--text); white-space: nowrap; }
+.st-row .pt small { font: 500 11.5px/1 var(--fb); color: var(--mut); margin-left: 3px; text-transform: lowercase; }
+
+.zone-pill { display: inline-block; margin-left: 6px; padding: 2px 6px; border-radius: 5px; font: 700 9.5px/1 var(--fb); letter-spacing: 0.3px; vertical-align: middle; }
+.zone-pill.promo { background: rgba(56, 189, 248, 0.18); color: var(--blue); }
+.zone-pill.releg { background: rgba(248, 113, 113, 0.18); color: var(--danger); }
+
+.spotlight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.spotlight-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; min-width: 0; overflow: hidden; }
+.spotlight-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.spotlight-val { font: 800 20px/1 var(--fd); color: var(--text); white-space: nowrap; }
+.spotlight-name { font: 700 15px/1.15 var(--fd); text-transform: uppercase; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

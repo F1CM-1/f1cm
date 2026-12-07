@@ -1,0 +1,41 @@
+/* ============ PLAYER MARKET LIST & TEAM CARDS ============ */
+.mkt-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; margin-bottom: 8px; }
+.mkt-budget-box { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.mkt-team-ico { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: var(--accent-fg); font: 800 13px/1 var(--fd); display: grid; place-items: center; flex-shrink: 0; }
+
+.mkt-head-row {
+  display: grid; grid-template-columns: 1fr 34px 30px 66px 38px; align-items: center; gap: 6px;
+  padding: 6px 8px; background: var(--panel3); border-radius: 8px 8px 0 0;
+  border: 1px solid var(--line); border-bottom: none;
+  font: 700 10px/1.1 var(--fb); color: var(--mut); text-transform: uppercase; letter-spacing: 0.3px;
+}
+.mkt-list { border: 1px solid var(--line); border-radius: 0 0 10px 10px; background: var(--panel); overflow: hidden; }
+.mkt-row {
+  display: grid; grid-template-columns: 1fr 34px 30px 66px 38px; align-items: center; gap: 6px;
+  padding: 7px 8px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background 0.14s; min-width: 0;
+}
+.mkt-row:last-child { border-bottom: none; }
+.mkt-row:active { background: var(--panel2); }
+
+.mkt-drv-cell { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.mkt-avatar { width: 30px; height: 30px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line-strong); font: 800 12px/1 var(--fd); display: grid; place-items: center; flex-shrink: 0; color: var(--text); }
+.mkt-morale-bar { height: 3px; width: 54px; background: var(--panel3); border-radius: 99px; overflow: hidden; margin: 2px 0 3px; }
+.mkt-morale-bar i { display: block; height: 100%; border-radius: 99px; }
+
+.mkt-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+.mkt-tag { font: 700 9px/1 var(--fb); padding: 2px 4px; border-radius: 4px; background: rgba(56, 189, 248, 0.15); color: var(--blue); }
+.mkt-tag.gen { background: rgba(192, 132, 252, 0.16); color: var(--purple); }
+
+.mkt-pos-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px 2px; border-radius: 6px; background: rgba(45, 212, 191, 0.14); border: 1px solid rgba(45, 212, 191, 0.3); font: 800 10.5px/1.1 var(--fd); color: var(--good); text-align: center; }
+.mkt-pos-badge small { font-size: 8.5px; color: var(--mut); font-weight: 700; }
+
+.mkt-ovr-pill { height: 28px; border-radius: 7px; background: var(--good); color: #091316; font: 800 14.5px/28px var(--fd); text-align: center; letter-spacing: 0.2px; }
+.mkt-ovr-pill.mid { background: var(--blue); }
+.mkt-ovr-pill.low { background: var(--panel3); color: var(--text); }
+
+.arc-team-card {
+  display: grid; grid-template-columns: 3px 1fr auto auto; align-items: center; gap: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
+  padding: 8px 10px 8px 8px; margin-bottom: 6px; cursor: pointer; transition: transform 0.12s, background 0.15s;
+}
+.arc-team-card:active { transform: scale(0.988); background: var(--panel2); }

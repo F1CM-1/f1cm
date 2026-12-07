@@ -1,0 +1,35 @@
+/* ============ CALENDAR & PADDOCK NEWS ============ */
+.cal-list { display: flex; flex-direction: column; gap: 6px; }
+
+.cal {
+  display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
+  padding: 8px 9px; box-shadow: var(--shadow); min-width: 0;
+}
+.cal.next { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); background: color-mix(in srgb, var(--accent) 6%, var(--panel)); }
+
+.cal .r { width: 32px; height: 32px; border-radius: 8px; background: var(--panel2); display: grid; place-items: center; font: 800 16px/1 var(--fd); color: var(--mut); }
+.cal.next .r { background: var(--accent); color: var(--accent-fg); }
+.cal.done .r { background: var(--good-bg); color: var(--good); }
+
+.cal-info { min-width: 0; }
+.cal-info b { display: block; font: 700 16px/1.15 var(--fd); text-transform: uppercase; word-break: break-word; }
+.cal-info small { display: block; color: var(--mut); font-size: 11.5px; margin-top: 1px; line-height: 1.3; word-break: break-word; }
+
+.cal-actions { grid-column: 1 / -1; display: flex; gap: 5px; margin-top: 2px; padding-top: 6px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+
+.cal-session {
+  flex: 1; min-width: 62px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--panel2); color: var(--text); padding: 6px 4px;
+  font: 600 11.5px var(--fb); text-align: center; cursor: pointer; white-space: nowrap;
+  transition: transform 0.12s, background 0.15s;
+}
+.cal-session:active { transform: scale(0.97); }
+.cal-session.ready { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.cal-session.done { background: var(--good-bg); border-color: color-mix(in srgb, var(--good) 35%, transparent); color: var(--good); }
+
+.news-item {
+  padding: 7px 9px; background: var(--panel2); border: 1px solid var(--line);
+  border-left-width: 3px; border-radius: 8px; display: flex; align-items: flex-start; gap: 7px; min-width: 0;
+}
+.news-msg { font-size: 12px; line-height: 1.35; word-break: break-word; min-width: 0; flex: 1; }

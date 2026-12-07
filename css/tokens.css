@@ -1,0 +1,38 @@
+/* ============ DESIGN TOKENS ============ */
+:root {
+  --bg: #0b0d12;
+  --panel: #13161e;
+  --panel2: #1b1f2a;
+  --panel3: #242937;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #f3f4f6;
+  --mut: #8e96a8;
+  --accent: #e10600;
+  --accent-fg: #ffffff;
+  --good: #2dd4bf;
+  --good-bg: rgba(45, 212, 191, 0.14);
+  --blue: #38bdf8;
+  --purple: #c084fc;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --r: 14px;
+  --r-sm: 10px;
+  --fd: 'Saira Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --fb: 'Inter', system-ui, -apple-system, sans-serif;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+:root[data-theme="light"] {
+  --bg: #eef1f6;
+  --panel: #ffffff;
+  --panel2: #f4f6fa;
+  --panel3: #e6eaf2;
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.18);
+  --text: #0f172a;
+  --mut: #64748b;
+  --good: #0d9488;
+  --good-bg: rgba(13, 148, 136, 0.12);
+  --shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+}

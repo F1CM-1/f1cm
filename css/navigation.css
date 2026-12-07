@@ -1,0 +1,43 @@
+/* ============ SIDE NAVIGATION DRAWER ============ */
+.nav-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); display: none; z-index: 60; }
+.nav-drawer-backdrop.on { display: block; }
+
+.nav-drawer {
+  position: fixed; top: 0; bottom: 0; left: max(0px, calc(50vw - 320px)); width: min(78vw, 310px);
+  background: color-mix(in srgb, var(--panel) 98%, var(--bg)); border-right: 1px solid var(--line-strong);
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.55); z-index: 61; display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 0 calc(env(safe-area-inset-bottom, 0px) + 12px);
+  transform: translateX(-105%); visibility: hidden; transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s;
+}
+.nav-drawer.on { transform: translateX(0); visibility: visible; }
+
+.nd-brand { text-align: center; font: 800 22px/1 var(--fd); letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); padding: 2px 16px 18px; }
+.nd-brand em { font-style: normal; color: var(--accent); }
+
+.nd-profile { display: flex; align-items: center; gap: 13px; padding: 4px 16px 20px; }
+.nd-logo { width: 66px; height: 66px; border-radius: 16px; background: var(--accent); color: var(--accent-fg); font: 800 22px/1 var(--fd); letter-spacing: 0.4px; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+.nd-info { flex: 1; min-width: 0; }
+.nd-mgr-name { font: 700 15.5px/1.2 var(--fb); text-transform: uppercase; letter-spacing: 0.3px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nd-team-name { font: 500 13.5px/1.25 var(--fb); color: var(--mut); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nd-resign-btn { margin-top: 8px; width: 100%; padding: 7px 10px; border-radius: 8px; background: transparent; border: 1px solid var(--line-strong); color: var(--danger); font: 600 13px/1.1 var(--fb); cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.12s; }
+.nd-resign-btn:active { transform: scale(0.97); background: rgba(248, 113, 113, 0.12); }
+
+.nd-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; padding-right: 16px; overflow-y: auto; }
+.nd-item { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 18px; border: none; border-radius: 0 999px 999px 0; background: transparent; color: var(--mut); font: 600 15px/1.1 var(--fb); text-align: left; cursor: pointer; transition: background 0.15s, color 0.15s, transform 0.1s; }
+.nd-item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.nd-item.on { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.nd-item:active { transform: scale(0.98); }
+
+.nd-footer { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px 4px; border-top: 1px solid var(--line); margin-top: 8px; cursor: pointer; color: var(--text); transition: opacity 0.15s; }
+.nd-footer:active { opacity: 0.75; }
+.nd-footer span { font: 600 15px/1 var(--fb); }
+.nd-footer svg { width: 22px; height: 22px; fill: var(--mut); }
+
+/* ============ ICON-ONLY TOP NAVIGATION ============ */
+.bnav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: color-mix(in srgb, var(--panel) 96%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 6px; gap: 4px; position: sticky; top: 0; z-index: 30; }
+.bnav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+.bnav button { position: relative; display: flex; align-items: center; justify-content: center; padding: 8px 4px; border-radius: 9px; border: none; background: transparent; color: var(--mut); cursor: pointer; transition: color 0.15s, background 0.15s, transform 0.12s; }
+.bnav button svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bnav button.on { color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.bnav button:active { transform: scale(0.94); }
+.bnav .bdg { position: absolute; top: 3px; left: calc(50% + 6px); min-width: 15px; height: 15px; padding: 0 4px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); font: 700 9.5px/15px var(--fb); font-style: normal; text-align: center; }

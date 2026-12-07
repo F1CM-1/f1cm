@@ -1,0 +1,24 @@
+/* ============ INBOX SUBPANEL ============ */
+.inbox-list { display: flex; flex-direction: column; gap: 7px; }
+
+.inbox-card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-left-width: 3px; border-radius: 11px; padding: 10px 11px;
+  box-shadow: var(--shadow); min-width: 0;
+}
+.inbox-card.unread {
+  background: color-mix(in srgb, var(--accent) 7%, var(--panel));
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+}
+
+.inbox-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+
+.inbox-tag { font: 800 10px/1 var(--fb); padding: 3px 7px; border-radius: 5px; letter-spacing: 0.35px; text-transform: uppercase; }
+.inbox-tag.news { background: rgba(45, 212, 191, 0.15); color: var(--good); }
+.inbox-tag.lineup { background: rgba(56, 189, 248, 0.16); color: var(--blue); }
+.inbox-tag.upgrade { background: rgba(192, 132, 252, 0.16); color: var(--purple); }
+
+.inbox-msg { font-size: 12.5px; line-height: 1.4; color: var(--text); word-break: break-word; }
+
+.active-drv-bar { width: 3px; height: 24px; border-radius: 3px; display: inline-block; vertical-align: middle; margin-right: 7px; flex-shrink: 0; }
+.active-drv-name-cell { display: flex; align-items: center; min-width: 0; }
