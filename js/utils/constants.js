@@ -1,7 +1,7 @@
 /* ============ CONSTANTS & VISUAL PROFILES ============ */
 const DEFAULT_URL = 'https://djlwvmbudxlrpkjlxcxc.supabase.co';
 const DEFAULT_KEY = 'sb_publishable_bRRo8Y_02E-K8QfG9M8Oxg_Ft1oI61y';
-const AUTH_DOMAIN = '@f1career.local';
+const AUTH_DOMAIN = 'f1career.app';
 
 const TEAM_VISUALS = {
   'Red Bull': { bg: '#1e3a8a', accent: '#38bdf8' },
