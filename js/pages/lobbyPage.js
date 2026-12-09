@@ -1,5 +1,39 @@
 /* ============ MAIN MENU LOBBY PAGE ============ */
+function getSeasonDisplayLabel(season) {
+  if (!season) return 'Season -';
+  return (
+    season.year_number ??
+    season.season_name ??
+    (season.season_id != null ? `Season ${season.season_id}` : 'Season')
+  );
+}
+
+function resolveActiveManagerProfile() {
+  const cloudProf = currentUser?.user_metadata?.manager_profile || null;
+  const localProf = typeof loadManagerProfileFromLocal === 'function'
+    ? loadManagerProfileFromLocal()
+    : null;
+
+  if (cloudProf && cloudProf.teamId) {
+    if (!localProf && typeof saveManagerProfileToLocal === 'function') {
+      saveManagerProfileToLocal(cloudProf);
+    }
+    return cloudProf;
+  }
+
+  if (localProf && localProf.teamId) {
+    if (typeof syncManagerProfileToCloud === 'function') {
+      syncManagerProfileToCloud(localProf);
+    }
+    return localProf;
+  }
+
+  return managerProfile || cloudProf || localProf || null;
+}
+
 function renderMainMenu() {
+  managerProfile = resolveActiveManagerProfile();
+
   const uname = emailToUser(currentUser?.email) || 'Manajer';
   const av = document.getElementById('mm-acc-av');
   if (av) av.textContent = (managerProfile?.avatar || uname.slice(0, 1).toUpperCase());
@@ -9,11 +43,15 @@ function renderMainMenu() {
   const nmEl = document.getElementById('mm-acc-name');
   if (nmEl) nmEl.textContent = managerProfile?.name || uname;
 
-  const doneCount = allRaces.filter(r => r.status === 'Completed').length;
+  const doneCount = Array.isArray(allRaces)
+    ? allRaces.filter(r => r.status === 'Completed').length
+    : 0;
+  const totalCount = Array.isArray(allRaces) ? allRaces.length : 0;
+
   const stSeason = document.getElementById('mm-stat-season');
   if (stSeason) {
     stSeason.textContent = currentSeason
-      ? `${currentSeason.season_name} • R${doneCount}/${allRaces.length}`
+      ? `${getSeasonDisplayLabel(currentSeason)} • R${doneCount}/${totalCount}`
       : 'Season -';
   }
 
@@ -57,6 +95,7 @@ function renderMainMenu() {
 }
 
 function continueCareerFromMenu() {
+  managerProfile = resolveActiveManagerProfile();
   if (!managerProfile?.teamId) return;
   myTeamId = Number(managerProfile.teamId);
   careerSaveActive = true;

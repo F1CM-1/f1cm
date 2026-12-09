@@ -138,7 +138,7 @@ async function saveManagerProfile() {
     return;
   }
 
-  const startS = Number(currentSeason?.season_number || 1);
+  const startS = Number(currentSeason?.season_id || currentSeason?.year_number || 1);
   const prof = {
     name,
     avatar: obDraft.avatar,
@@ -162,5 +162,5 @@ async function saveManagerProfile() {
   document.body.className = '';
   renderAllViews();
   switchTab('teams-drivers', document.getElementById('nav-btn-teams-drivers'));
-  showToast(`Kontrak resmi ditandatangani bersama tim!`);
+  showToast('Kontrak resmi ditandatangani bersama tim!');
 }
